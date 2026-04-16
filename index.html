@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Microfox Apology</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;background:linear-gradient(135deg,#ffe0e0,#fff6d5,#dff7ff);color:#222}
+.card{max-width:720px;background:#ffffffee;padding:28px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.15);text-align:center}
+video,img{width:320px;max-width:95%;border-radius:20px;box-shadow:0 8px 20px rgba(0,0,0,.15)}
+h1{margin:14px 0;font-size:2rem}p{font-size:1.1rem;line-height:1.6}button{padding:14px 22px;border:none;border-radius:999px;background:#ff6b6b;color:#fff;font-size:1rem;font-weight:bold;cursor:pointer;margin:8px}.green{background:#38a169}.dark{background:#333}.small{font-size:.92rem;opacity:.75;margin-top:12px}@keyframes shake{0%{transform:translateX(0)}25%{transform:translateX(-4px)}50%{transform:translateX(4px)}75%{transform:translateX(-4px)}100%{transform:translateX(0)}}.blast{animation:shake .18s infinite}
+</style>
+</head>
+<body>
+<div class="card" id="app"></div>
+<script>
+function play(id){const v=document.getElementById(id);if(v){v.play().catch(()=>{});}}
+function page1(){document.getElementById('app').innerHTML=`
+<video id='v1' autoplay muted loop playsinline controls><source src='videoplayback (8).mp4' type='video/mp4'></video>
+<h1>🚨 Official Hearing: The Microfox Incident</h1>
+<p>I made a mistake.<br>This website is my written apology.<br>Please choose with kindness.</p>
+<button onclick='forgive()'>Forgive Me 😇</button>
+<button onclick='page2()'>Stay Angry 😤</button>
+<div class='small'>Court evidence will be shown after forgiveness.</div>`;play('v1');}
+function forgive(){document.getElementById('app').innerHTML=`
+<img src='image.jpeg'>
+<h1>🎉 Peace Restored</h1>
+<p>You did say <b>Microfox</b> instead of <b>Firefox</b>.<br>I won the argument but nearly lost the friendship.<br>I will celebrate quietly.</p>
+<button class='green' onclick='page1()'>Replay Drama</button>`;}
+function page2(){document.getElementById('app').innerHTML=`
+<video id='v2' loop playsinline controls><source src='Banana Cat Crying Meme Template  sound effect.mp4' type='video/mp4'></video>
+<h1>😭 Second Apology Activated</h1>
+<p>You chose anger.<br>I am crying very hard internally.<br>Please forgive me before things escalate.</p>
+<button onclick="play('v2')">🔊 Play My Pain</button>
+<button class='green' onclick='page1()'>Fine... Forgive You 😇</button>
+<button class='dark' onclick='page3()'>Still Angry 😤</button>`;}
+function page3(){document.body.className='blast';document.body.style.background='#111';document.getElementById('app').innerHTML=`
+<video id='v3' loop playsinline controls><source src='videoplayback (11).mp4' type='video/mp4'></video>
+<h1 style='color:#fff'>💥 FINAL APOLOGY MODE 💥</h1>
+<p style='color:#fff'>This is who you are angry on.<br>Look what your anger has created.<br>Emotional damage level: MAX.</p>
+<button onclick="play('v3')">🔊 Hear The Chaos</button>
+<button class='green' onclick='resetAll()'>Okay Fine, I Forgive You 😂</button>`;}
+function resetAll(){document.body.className='';document.body.style.background='linear-gradient(135deg,#ffe0e0,#fff6d5,#dff7ff)';page1();}
+page1();
+</script>
+</body>
+</html>
